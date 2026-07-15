@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>Google Minecraft - أقوى نسخة</title>
+    <style>
+        body {
+            background-color: #121212;
+            color: #e0e0e0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            text-align: center;
+            padding: 40px 20px;
+            margin: 0;
+        }
+        .container {
+            max-width: 600px;
+            margin: auto;
+        }
+        /* شعار جوجل ثلاثي الأبعاد بالبكسل */
+        .logo {
+            font-size: 45px;
+            font-weight: 900;
+            letter-spacing: -2px;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 0px #000;
+        }
+        .g-blue { color: #4285F4; }
+        .g-red { color: #EA4335; }
+        .g-yellow { color: #FBBC05; }
+        .g-green { color: #34A853; }
+        
+        /* صندوق البحث الأنيق */
+        .search-area {
+            position: relative;
+            margin-bottom: 20px;
+        }
+        .search-box {
+            width: 100%;
+            padding: 14px 20px;
+            font-size: 16px;
+            background-color: #202124;
+            border: 1px solid #5f6368;
+            color: #ffffff;
+            border-radius: 24px;
+            outline: none;
+            box-sizing: border-box;
+            transition: 0.2s;
+        }
+        .search-box:focus {
+            background-color: #303134;
+            border-color: #8ab4f8;
+            box-shadow: 0 1px 6px rgba(0,0,0,0.3);
+        }
+        
+        /* الأزرار التفاعلية */
+        .buttons-row {
+            margin-top: 15px;
+        }
+        .btn {
+            background-color: #303134;
+            color: #e8eaed;
+            border: 1px solid #303134;
+            padding: 10px 20px;
+            font-size: 14px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 5px;
+            transition: 0.15s;
+        }
+        .btn:hover {
+            border-color: #5f6368;
+            color: #ffffff;
+        }
+
+        /* نتائج البحث الذكية المدمجة */
+        .results-container {
+            margin-top: 30px;
+            text-align: right;
+            background-color: #1e1e1e;
+            border-radius: 8px;
+            padding: 15px;
+            display: none;
+            border: 1px solid #333;
+        }
+        .result-item {
+            margin-bottom: 15px;
+            border-bottom: 1px solid #2d2d2d;
+            padding-bottom: 10px;
+        }
+        .result-item:last-child {
+            border: none;
+        }
+        .result-title {
+            color: #8ab4f8;
+            font-size: 18px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .result-title:hover {
+            text-decoration: underline;
+        }
+        .result-desc {
+            color: #bdc1c6;
+            font-size: 14px;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- الشعار الملون -->
+        <div class="logo">
+            <span class="g-blue">G</span>
+            <span class="g-red">o</span>
+            <span class="g-yellow">o</span>
+            <span class="g-blue">g</span>
+            <span class="g-green">l</span>
+            <span class="g-red">e</span>
+        </div>
+
+        <!-- نظام البحث التفاعلي -->
+        <div class="search-area">
+            <input type="text" id="searchInput" class="search-box" placeholder="ابحث عن أي شيء في ماين كرافت (أدوات، وحوش، مودات)..." onkeypress="handleKeyPress(event)">
+        </div>
+
+        <div class="buttons-row">
+            <button class="btn" onclick="performSearch()">بحث Google</button>
+            <button class="btn" onclick="luckyShot()">ضربة حظ!</button>
+        </div>
+
+        <!-- حاوية عرض النتائج التلقائية -->
+        <div id="results" class="results-container"></div>
+    </div>
+
+    <script>
+        // دالة لتشغيل البحث عند الضغط على Enter
+        function handleKeyPress(e) {
+            if (e.keyCode === 13) {
+                performSearch();
+            }
+        }
+
+        // محرك البحث التفاعلي المدمج
+        function performSearch() {
+            var query = document.getElementById('searchInput').value.trim();
+            var resultsDiv = document.getElementById('results');
+            
+            if (query === "") {
+                resultsDiv.style.display = "none";
+                return;
+            }
+
+            // توليد نتائج بحث ذكية مخصصة لماين كرافت فوراً داخل المتصفح!
+            var html = "<h3>نتائج البحث لـ '" + query + "':</h3>";
+            
+            // روابط حقيقية للبحث في موسوعة ماين كرافت الرسمية ومواقع المودات
+            var searchUrlWiki = "https://minecraft.fandom.com/wiki/Special:Search?query=" + encodeURIComponent(query);
+            var searchUrlCurse = "https://www.curseforge.com/minecraft/search?search=" + encodeURIComponent(query);
+
+            html += `
+                <div class="result-item">
+                    <a class="result-title" href="${searchUrlWiki}" target="_blank">📖 ابحث عن "${query}" في موسوعة ماين كرافت الرسمية (Wiki)</a>
+                    <div class="result-desc">تصفح المقالات الرسمية، الشروحات، وصيغ الصناعة (Crafting) الخاصة بـ ${query}.</div>
+                </div>
+                <div class="result-item">
+                    <a class="result-title" href="${searchUrlCurse}" target="_blank">🔌 ابحث عن مود "${query}" على موقع CurseForge</a>
+                    <div class="result-desc">اكتشف وحمل أحدث مودات وإضافات جافا المتعلقة بـ ${query}.</div>
+                </div>
+                <div class="result-item">
+                    <a class="result-title" href="https://www.youtube.com/results?search_query=minecraft+${encodeURIComponent(query)}" target="_blank">🎬 شروحات فيديو لـ "${query}" على يوتيوب</a>
+                    <div class="result-desc">مشاهدة فيديوهات تعليمية وتحديات تخص ${query} داخل ماين كرافت.</div>
+                </div>
+            `;
+
+            resultsDiv.innerHTML = html;
+            resultsDiv.style.display = "block";
+        }
+
+        function luckyShot() {
+            // زر ضربة حظ ينقلك مباشرة لأكبر موقع مودات
+            window.open("https://www.curseforge.com/minecraft", "_blank");
+        }
+    </script>
+
+</body>
+</html>
